@@ -1,4 +1,4 @@
-/* KapiPasta - Matura z informatyki: bibliografia.
+/* CappyPasta - Matura z informatyki: bibliografia.
    Jedno źródło prawdy: z tych danych powstaje zakładka „Bibliografia” w aplikacji i sekcja w README.md.
    Pola wpisu: a – autor / instytucja, t – tytuł, d – opis wydania (wydawca, data, forma), url, used – id zadań, note – uwaga. */
 window.KAPI_BIB = {
@@ -57,7 +57,7 @@ window.KAPI_BIB = {
       name: 'Oprogramowanie użyte w aplikacji',
       items: [
         { a: 'Pyodide contributors', t: 'Pyodide 0.26.4 – Python (CPython) w przeglądarce', d: 'licencja MPL 2.0 [online]', url: 'https://pyodide.org', used: [] },
-        { a: 'CappySoft.pl', t: 'KapiSharp – interpreter C#, Javy i C++ z kursu KapiPasta - Algorytmy', d: 'licencja MIT, 2026 [online]', url: 'https://github.com/thecappiestsoft/KapiPasta-Algorytmy', used: [] },
+        { a: 'CappySoft.pl', t: 'CappySharp – interpreter C#, Javy i C++ z kursu CappyPasta - Algorytmy', d: 'licencja MIT, 2026 [online]', url: 'https://github.com/thecappiestsoft/CappyPasta-Algorytmy', used: [] },
         { a: 'sql.js contributors', t: 'sql.js 1.10.3 – SQLite w przeglądarce', d: 'licencja MIT [online]', url: 'https://sql.js.org', used: [] },
         { a: 'JetBrains; Google', t: 'Czcionki JetBrains Mono i Noto Sans', d: 'licencja SIL Open Font License, Google Fonts [online]', url: 'https://fonts.google.com', used: [] },
       ],

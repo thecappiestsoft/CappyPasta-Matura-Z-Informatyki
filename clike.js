@@ -1,9 +1,9 @@
-/* KapiPasta - Matura z informatyki: C++, Java i C# w przeglądarce.
-   Silnik: KapiSharp z KapiPasta - Algorytmy (vendor/kapisharp, licencja MIT, © 2026 CappySoft.pl) – pliki silnika są
+/* CappyPasta - Matura z informatyki: C++, Java i C# w przeglądarce.
+   Silnik: CappySharp z CappyPasta - Algorytmy (vendor/kapisharp, licencja MIT, © 2026 CappySoft.pl) – pliki silnika są
    skopiowane bez zmian. Ten plik dodaje tylko to, czego wymaga matura: czytanie plików z danymi i zapis plików z wynikami.
-     C#   – prawdziwe File.ReadAllLines / StreamReader / StreamWriter (wirtualny system plików KapiSharp).
+     C#   – prawdziwe File.ReadAllLines / StreamReader / StreamWriter (wirtualny system plików CappySharp).
      C++  – ifstream/ofstream zamieniane na istringstream/ostringstream (te same numery linii w komunikatach).
-     Java – Scanner(new File), BufferedReader(FileReader), PrintWriter/FileWriter zamieniane na odpowiedniki KapiJavy.
+     Java – Scanner(new File), BufferedReader(FileReader), PrintWriter/FileWriter zamieniane na odpowiedniki CappyJavy.
    API: KCL.run(lang, code, files, {stdin, timeout}) -> Promise<{ok, out, err, line, files, ms}>                       */
 (function (G) {
   const ENGINE = ['cs/lexer.js', 'cs/parser.js', 'cs/runtime.js', 'cs/builtins.js', 'cs/check.js', 'cs/mstest.js',
@@ -50,7 +50,7 @@
     const content = f => { const c = getFile(files, nameOf(f)); return lit(c === null ? '' : c); };
     const readers = new Set(), writers = new Map(), fileVars = new Map();
     s = s.replace(/^[ \t]*import\s+java\.(io|nio)\.[\w.*]+\s*;/gm, m => ' '.repeat(m.length));
-    // wyjątki plikowe Javy -> Exception (KapiJava ich nie zna, a w przeglądarce plik zawsze istnieje)
+    // wyjątki plikowe Javy -> Exception (CappyJava ich nie zna, a w przeglądarce plik zawsze istnieje)
     s = s.replace(/\b(?:java\.io\.)?(?:FileNotFoundException|IOException|UncheckedIOException)\b/g, m => /throws/.test(m) ? m : 'Exception');
     // PrintWriter pw = new PrintWriter("wyniki.txt");  FileWriter / BufferedWriter(new FileWriter(...)) / PrintWriter(new FileWriter(...))
     s = s.replace(/\b(?:PrintWriter|FileWriter|BufferedWriter|PrintStream)(\s+)([A-Za-z_]\w*)\s*=\s*new\s+(?:(?:PrintWriter|BufferedWriter|PrintStream)\s*\(\s*)*(?:new\s+(?:FileWriter|File)\s*\(\s*)?"([^"]*)"[^;]*/g, (m, sp, v, f) => {
@@ -216,5 +216,5 @@
     }).then(r => { if (state === 'busy') setState('ready'); return r; });
   }
   G.KCL = { run, boot, stop, onState(f) { listeners.add(f); return () => listeners.delete(f); }, get state() { return state; },
-    LANGS: { cpp: 'C++ (KapiC++)', java: 'Java (KapiJava)', cs: 'C# (KapiSharp)' } };
+    LANGS: { cpp: 'C++ (CappyC++)', java: 'Java (CappyJava)', cs: 'C# (CappySharp)' } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

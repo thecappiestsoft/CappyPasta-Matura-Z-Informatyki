@@ -1,4 +1,4 @@
-/* KapiPasta - Matura z informatyki: treść kursu.
+/* CappyPasta - Matura z informatyki: treść kursu.
    Każde zadanie: id, cat, title, kind ('info' | 'quiz' | 'py' | 'sql' | 'ark'), src ('ai' | obiekt źródła CKE),
    goal (HTML), concepts, files() — dane przykładowe (deterministyczne), q — pytania z funkcją wzorcowego rozwiązania ref(pliki). */
 (function (root) {
@@ -52,7 +52,7 @@
   <li><b>Bazy danych</b> — zapytania SQL: SELECT, WHERE, ORDER BY, GROUP BY, HAVING, złączenia tabel.</li>
   <li><b>Analiza algorytmów</b> — śledzenie pseudokodu, złożoność obliczeniowa, poprawność.</li>
 </ol>
-<h3>Jak pracować w KapiPaście</h3>
+<h3>Jak pracować w CappyPaście</h3>
 <ul>
   <li>Zadania programistyczne rozwiązujesz w Pythonie, który działa w przeglądarce. Na maturze możesz wybrać też C/C++ albo Javę — algorytmy są te same.</li>
   <li>Dane (np. <code>liczby.txt</code>) są już wczytane. W zakładce <b>Dane</b> podejrzysz plik i możesz wgrać oryginalny plik z arkusza CKE.</li>
@@ -103,7 +103,7 @@
   <li><b>Od 2028 r.</b> nie będzie można wybrać OpenOffice / Apache OpenOffice jako programu użytkowego.</li>
 </ol>
 <h3>Co to znaczy dla Ciebie</h3>
-<p>Ćwicz tak, jak będzie na egzaminie: <b>bez podpowiedzi AI w edytorze</b>. KapiPasta nie podpowiada kodu. Wskazówki i przykładowe rozwiązanie otwierasz sam, dopiero gdy spróbujesz. Dzięki temu na maturze nie zaskoczy Cię pusty edytor.</p>
+<p>Ćwicz tak, jak będzie na egzaminie: <b>bez podpowiedzi AI w edytorze</b>. CappyPasta nie podpowiada kodu. Wskazówki i przykładowe rozwiązanie otwierasz sam, dopiero gdy spróbujesz. Dzięki temu na maturze nie zaskoczy Cię pusty edytor.</p>
 <p class="src">Źródła: <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/komunikaty/2026_2027/20260820_EM_Komunikat_o_egzaminie_z_informatyki_2027_fin.pdf" target="_blank" rel="noopener">komunikat CKE z 20.08.2026 (PDF)</a> · <a href="https://www.maturalnie.pl/wiadomosci/matura-2027-informatyka-komunikat-cke/" target="_blank" rel="noopener">omówienie na maturalnie.pl</a> · <a href="https://bip.cke.gov.pl/artykul/286/1999/harmonogram-komunikaty-i-informacje" target="_blank" rel="noopener">BIP CKE — komunikaty 2026/2027</a>. Moc urzędową ma tylko pełny tekst komunikatu CKE.</p>`,
     q: [
       { t: 'choice', q: 'Co trzeba zrobić z wtyczkami AI, które generują kod w środowisku programistycznym?', o: ['Nic, można z nich korzystać', 'Odinstalować, a jeśli się nie da — wyłączyć', 'Używać tylko do sprawdzania wyników'], a: 1 },
@@ -124,7 +124,7 @@
   <li><a href="https://www.oke.krakow.pl/inf/filedata/w2025/MAT/EM_informatyka_2025_LUB.pdf" target="_blank" rel="noopener">Sprawozdanie z egzaminu 2025 — typowe błędy maturzystów</a> — OKE Kraków</li>
   <li><a href="https://zpe.gov.pl/podstawa-programowa/szkola-ponadpodstawowa/informatyka" target="_blank" rel="noopener">Podstawa programowa informatyki i materiały „Misja matura”</a> — Zintegrowana Platforma Edukacyjna</li>
 </ul>
-<h3>Jak wykorzystać je z KapiPastą</h3>
+<h3>Jak wykorzystać je z CappyPastą</h3>
 <ol class="steps">
   <li>Pobierz arkusz i pliki z danymi ze strony CKE/OKE.</li>
   <li>Zadania z programowania rozwiązuj w edytorze dowolnego zadania z Pythonem: wgraj plik w zakładce <b>Dane</b> i uruchom program.</li>

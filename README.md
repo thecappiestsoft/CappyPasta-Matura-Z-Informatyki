@@ -1,6 +1,6 @@
-# KapiPasta - Matura z informatyki
+# CappyPasta - Matura z informatyki
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – Matura z informatyki na CappySoft.pl](https://cappysoft.pl/2026/12/22/kapipasta-matura-z-informatyki/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Matura z informatyki na CappySoft.pl](https://cappysoft.pl/2026/12/22/kapipasta-matura-z-informatyki/)
 
 Kurs w przeglądarce, który przygotowuje do matury z informatyki (Formuła 2023 i Formuła 2015, zakres podstawowy i rozszerzony).
 Uczeń rozwiązuje zadania od razu na stronie: pisze program, zapytanie SQL albo formuły w arkuszu, a aplikacja sprawdza wyniki.
@@ -25,11 +25,11 @@ Zadania z arkuszy CKE mają podane źródło (arkusz, rok, numer zadania) i link
 | Narzędzie | Silnik | Uwagi |
 |---|---|---|
 | Python | [Pyodide 0.26.4](https://pyodide.org) (CDN jsDelivr), w Web Workerze | pierwsze uruchomienie pobiera ok. 10 MB |
-| C++, Java, C# | interpreter **KapiSharp** z [KapiPasta - Algorytmy](https://github.com/thecappiestsoft/KapiPasta-Algorytmy) (MIT), w Web Workerze | pliki silnika w `vendor/kapisharp/` są skopiowane bez zmian; C# nie jest dozwolony na maturze — jest tylko do ćwiczeń |
+| C++, Java, C# | interpreter **CappySharp** z [CappyPasta - Algorytmy](https://github.com/thecappiestsoft/CappyPasta-Algorytmy) (MIT), w Web Workerze | pliki silnika w `vendor/kapisharp/` są skopiowane bez zmian; C# nie jest dozwolony na maturze — jest tylko do ćwiczeń |
 | SQL | [sql.js 1.10.3](https://sql.js.org) (SQLite, CDN jsDelivr) | |
 | Arkusz kalkulacyjny | własny mini-arkusz (`arkusz.js`) z polskimi nazwami funkcji | SUMA, JEŻELI, LICZ.JEŻELI, WYSZUKAJ.PIONOWO… |
 
-`clike.js` to cienka nakładka na KapiSharp: dodaje to, czego potrzebuje matura — czytanie plików z danymi
+`clike.js` to cienka nakładka na CappySharp: dodaje to, czego potrzebuje matura — czytanie plików z danymi
 (`ifstream`, `Scanner(new File(...))`, `BufferedReader`, `File.ReadAllLines`, `StreamReader`) i zapis plików z wynikami
 (`ofstream`, `PrintWriter`, `FileWriter`, `StreamWriter`). Pliki z wynikami pokazują się pod wynikiem programu.
 
@@ -41,10 +41,10 @@ tasks.js          treść kursu: zadania, dane, odpowiedzi wzorcowe, źródła
 bibliografia.js   bibliografia (zakładka w aplikacji i sekcja poniżej)
 app.js            logika: drzewo zadań, edytor, uruchamianie, sprawdzanie
 pyrun.js          Python (Pyodide w Web Workerze)
-clike.js          C++ / Java / C# (KapiSharp w Web Workerze + obsługa plików)
+clike.js          C++ / Java / C# (CappySharp w Web Workerze + obsługa plików)
 sqlrun.js         SQL (sql.js)
 arkusz.js         arkusz kalkulacyjny
-vendor/kapisharp  silnik KapiSharp (MIT, © 2026 CappySoft.pl) — bez zmian
+vendor/kapisharp  silnik CappySharp (MIT, © 2026 CappySoft.pl) — bez zmian
 .nojekyll         GitHub Pages ma serwować pliki tak, jak są
 ```
 
@@ -112,7 +112,7 @@ W aplikacji ta sama lista jest w zakładce **Bibliografia** (przycisk w górnym 
 ### Oprogramowanie użyte w aplikacji
 
 13. Pyodide contributors. *Pyodide 0.26.4 – Python (CPython) w przeglądarce*. Licencja MPL 2.0 [online]. <https://pyodide.org>
-14. CappySoft.pl. *KapiSharp – interpreter C#, Javy i C++ z kursu KapiPasta - Algorytmy*. Licencja MIT, 2026 [online]. <https://github.com/thecappiestsoft/KapiPasta-Algorytmy>
+14. CappySoft.pl. *CappySharp – interpreter C#, Javy i C++ z kursu CappyPasta - Algorytmy*. Licencja MIT, 2026 [online]. <https://github.com/thecappiestsoft/CappyPasta-Algorytmy>
 15. sql.js contributors. *sql.js 1.10.3 – SQLite w przeglądarce*. Licencja MIT [online]. <https://sql.js.org>
 16. JetBrains; Google. *Czcionki JetBrains Mono i Noto Sans*. Licencja SIL Open Font License, Google Fonts [online]. <https://fonts.google.com>
 

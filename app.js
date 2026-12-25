@@ -1,4 +1,4 @@
-/* KapiPasta - Matura z informatyki: logika aplikacji (drzewo zadań, edytor, uruchamianie, sprawdzanie). */
+/* CappyPasta - Matura z informatyki: logika aplikacji (drzewo zadań, edytor, uruchamianie, sprawdzanie). */
 {
 const K = window.KAPI, TS = K.tasks;
 const $ = (s) => document.querySelector(s);
@@ -20,7 +20,7 @@ const tableOf = (t) => tables[t.id] || (tables[t.id] = t.table());
 const setupOf = (t) => setups[t.id] || (setups[t.id] = t.setup());
 
 /* ---------- języki programowania ----------
-   Python: Pyodide (pyrun.js). C++, Java, C#: KapiSharp z KapiPasta - Algorytmy (clike.js + vendor/kapisharp). */
+   Python: Pyodide (pyrun.js). C++, Java, C#: CappySharp z CappyPasta - Algorytmy (clike.js + vendor/kapisharp). */
 const LANG = {
   py: { name: 'Python', file: 'rozwiazanie.py', matura: true },
   cpp: { name: 'C++', file: 'main.cpp', matura: true },
@@ -155,10 +155,10 @@ KPY.onState((st, err) => {
   if (lang() === 'py') $('#pyState').textContent = m[st] || ''; if (st === 'error' && err) out('<span class="er">' + esc(err) + '</span>');
 });
 KCL.onState(st => {
-  const m = { idle: '', loading: LANG[lang()].name + ': wczytywanie interpretera…', ready: LANG[lang()].name + ' gotowy (KapiSharp)', busy: LANG[lang()].name + ': program działa…', fail: 'Nie udało się wczytać interpretera' };
+  const m = { idle: '', loading: LANG[lang()].name + ': wczytywanie interpretera…', ready: LANG[lang()].name + ' gotowy (CappySharp)', busy: LANG[lang()].name + ': program działa…', fail: 'Nie udało się wczytać interpretera' };
   if (lang() !== 'py') $('#pyState').textContent = m[st] || '';
 });
-function engState() { const l = lang(); $('#pyState').textContent = l === 'py' ? ({ ready: 'Python gotowy', loading: 'Python: wczytywanie…' }[KPY.state] || '') : (KCL.state === 'ready' ? LANG[l].name + ' gotowy (KapiSharp)' : ''); }
+function engState() { const l = lang(); $('#pyState').textContent = l === 'py' ? ({ ready: 'Python gotowy', loading: 'Python: wczytywanie…' }[KPY.state] || '') : (KCL.state === 'ready' ? LANG[l].name + ' gotowy (CappySharp)' : ''); }
 
 /* ---------- uruchamianie ---------- */
 async function runCode() {
@@ -167,7 +167,7 @@ async function runCode() {
     if (running) return;
     running = true; $('#bRun').disabled = true; $('#bStop').disabled = false;
     const l = lang();
-    const note = l === 'py' ? (KPY.state !== 'ready' ? ' (pierwsze uruchomienie wczytuje Pythona — chwilę to potrwa)' : '') : ' (' + LANG[l].name + ' — interpreter KapiSharp w przeglądarce)';
+    const note = l === 'py' ? (KPY.state !== 'ready' ? ' (pierwsze uruchomienie wczytuje Pythona — chwilę to potrwa)' : '') : ' (' + LANG[l].name + ' — interpreter CappySharp w przeglądarce)';
     out('<span class="in">▶ Uruchamiam program…' + note + '</span>');
     const t0 = performance.now();
     const r = l === 'py' ? await KPY.run(ta.value, filesOf(t), { timeout: 20000 }) : await KCL.run(l, ta.value, filesOf(t), { timeout: 60000 });
@@ -250,7 +250,7 @@ function readAnswers() {
 function bibHtml() {
   const B = window.KAPI_BIB; if (!B) return '<p>Brak bibliografii.</p>';
   const tl = id => { const x = TS.find(t => t.id === id); return x ? '<a href="#' + esc(id) + '">' + esc(x.title) + '</a>' : ''; };
-  let n = 0, h = '<p class="meta">KapiPasta - Matura z informatyki</p><h2>Bibliografia</h2><p class="lead">' + esc(B.intro) + '</p>';
+  let n = 0, h = '<p class="meta">CappyPasta - Matura z informatyki</p><h2>Bibliografia</h2><p class="lead">' + esc(B.intro) + '</p>';
   for (const g of B.groups) {
     h += '<h3>' + esc(g.name) + '</h3><ol class="bib" start="' + (n + 1) + '">';
     for (const i of g.items) {
@@ -274,7 +274,7 @@ function showBib(fromHash) {
   $('#mid').classList.add('solo');
   $('#bRun').disabled = true; $('#bStop').disabled = true;
   $('#crumb').innerHTML = '<b>Bibliografia</b>';
-  document.title = 'Bibliografia — KapiPasta - Matura z informatyki';
+  document.title = 'Bibliografia — CappyPasta - Matura z informatyki';
   $('#docSec').innerHTML = bibHtml(); $('#docSec').scrollTop = 0;
   $('#bBib').setAttribute('aria-current', 'page');
   if (!fromHash && location.hash !== '#bibliografia') { try { history.pushState(null, '', '#bibliografia'); } catch (e) { location.hash = 'bibliografia'; } }
@@ -283,7 +283,7 @@ function showBib(fromHash) {
 function srcBlock(t) {
   if (t.src === 'ai') return '<div class="ai"><b>© 2026 CappySoft.pl</b> — zadanie wygenerowano z użyciem AI.</div>';
   if (t.src === 'info') return '<div class="ai">Opracowanie: <b>© 2026 CappySoft.pl</b> na podstawie źródeł podanych w tekście (tekst przygotowany z użyciem AI). Wiążące są wyłącznie dokumenty CKE. Pełna lista źródeł: <a href="#bibliografia">Bibliografia</a>.</div>';
-  return '<div class="ai"><b>Źródło zadania:</b> ' + esc(t.src.label) + ' Pełna treść, oryginalne pliki z danymi i zasady oceniania: <a href="' + esc(t.src.url) + '" target="_blank" rel="noopener">zestawienie arkuszy CKE</a>' + (t.src.extra ? ' · ' + t.src.extra : '') + '.<br>Treść streszczona i przeredagowana w KapiPaście; pytania mogą różnić się od oryginału.<br><b>Dane przykładowe: © 2026 CappySoft.pl</b> — wygenerowano z użyciem AI.</div>';
+  return '<div class="ai"><b>Źródło zadania:</b> ' + esc(t.src.label) + ' Pełna treść, oryginalne pliki z danymi i zasady oceniania: <a href="' + esc(t.src.url) + '" target="_blank" rel="noopener">zestawienie arkuszy CKE</a>' + (t.src.extra ? ' · ' + t.src.extra : '') + '.<br>Treść streszczona i przeredagowana w CappyPaście; pytania mogą różnić się od oryginału.<br><b>Dane przykładowe: © 2026 CappySoft.pl</b> — wygenerowano z użyciem AI.</div>';
 }
 function qHtml(t) {
   const A = S.ans[t.id] || {}, R = (S.res || {})[t.id] || [];
@@ -399,7 +399,7 @@ function go(i, fromHash) {
   if (bibOn) { bibOn = false; document.querySelector('.app').classList.remove('bibv'); $('#bBib').removeAttribute('aria-current'); }
   cur = i; const t = task(); S.cur = t.id; save();
   if (!fromHash && location.hash.slice(1) !== t.id) { try { history.replaceState(null, '', '#' + t.id); } catch (e) { location.hash = t.id; } }
-  document.title = t.title + ' — KapiPasta - Matura z informatyki';
+  document.title = t.title + ' — CappyPasta - Matura z informatyki';
   $('#crumb').innerHTML = esc(K.CATS.find(c => c.id === t.cat).name) + ' › <b>' + esc(t.title) + '</b>';
   $('#bPrev').disabled = i === 0; $('#bNext').disabled = i === TS.length - 1;
   const tool = t.kind === 'py' || t.kind === 'sql';

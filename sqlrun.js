@@ -1,4 +1,4 @@
-/* KapiPasta — moduł SQL (sql.js / SQLite w przeglądarce).
+/* CappyPasta — moduł SQL (sql.js / SQLite w przeglądarce).
    Wielokrotnego użytku: window.KSQL.run(skryptTworzący, zapytanie) → Promise<{ok, sets:[{columns, values}], err}>
    oraz KSQL.same(a, b, uporządkowane) — porównanie wyników zapytań (nazwy kolumn nie mają znaczenia). */
 (function (root) {

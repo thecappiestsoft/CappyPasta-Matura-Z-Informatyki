@@ -1,4 +1,4 @@
-/* KapiPasta — mały arkusz kalkulacyjny z polskimi nazwami funkcji (jak w Excelu / LibreOffice Calc).
+/* CappyPasta — mały arkusz kalkulacyjny z polskimi nazwami funkcji (jak w Excelu / LibreOffice Calc).
    Wielokrotnego użytku: window.KARK.create(element, {data, cells, onChange}) → {set(cells), value(adres), destroy()}.
    data — tablica wierszy (pierwszy wiersz to nagłówki), cells — formuły ucznia {"E2": "=C2*D2"}.
    Argumenty funkcji oddzielamy średnikiem: =JEŻELI(A2>5;"tak";"nie"). Ułamki: 2,5 lub 2.5. */

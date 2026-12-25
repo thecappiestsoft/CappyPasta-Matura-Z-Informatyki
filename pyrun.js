@@ -1,4 +1,4 @@
-/* KapiPasta — moduł uruchamiania Pythona (Pyodide w Web Workerze).
+/* CappyPasta — moduł uruchamiania Pythona (Pyodide w Web Workerze).
    Wielokrotnego użytku: window.KPY.run(kod, {plik: tekst}, {stdin, timeout}) → Promise<{ok, out, err, line, files}>.
    Kod ucznia działa w osobnym wątku: nieskończona pętla nie zawiesza strony (po limicie wątek jest restartowany). */
 (function (root) {
