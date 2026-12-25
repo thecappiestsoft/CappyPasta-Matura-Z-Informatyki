@@ -1,6 +1,6 @@
 # CappyPasta - Matura z informatyki
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Matura z informatyki na CappySoft.pl](https://cappysoft.pl/2026/12/22/kapipasta-matura-z-informatyki/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Matura z informatyki na CappySoft.pl](https://cappysoft.pl/2026/12/22/cappypasta-matura-z-informatyki/)
 
 Kurs w przeglądarce, który przygotowuje do matury z informatyki (Formuła 2023 i Formuła 2015, zakres podstawowy i rozszerzony).
 Uczeń rozwiązuje zadania od razu na stronie: pisze program, zapytanie SQL albo formuły w arkuszu, a aplikacja sprawdza wyniki.
