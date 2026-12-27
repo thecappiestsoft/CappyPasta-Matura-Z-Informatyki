@@ -34,6 +34,7 @@ code{font:13px "JetBrains Mono",monospace;background:#ffffff10;padding:1px 4px;b
 .menu{display:flex;gap:2px}
 .mb{padding:5px 9px;border-radius:3px;min-height:32px;display:inline-flex;align-items:center;gap:6px}
 .mb:hover,.mb[aria-expanded=true]{background:var(--b3)}
+.lgs{display:flex;gap:2px}.lgs .mb{min-width:32px;justify-content:center;font-weight:600}.lgs [aria-pressed=true]{background:var(--b3);box-shadow:inset 0 -2px var(--ac)}
 .crumb{flex:1;text-align:center;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .crumb b{color:var(--ink);font-weight:500}
 .prog{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:13px;white-space:nowrap}
@@ -290,6 +291,7 @@ dialog ul{padding-left:18px;margin:8px 0}
       <button class="mb" id="bBib" type="button" title="Bibliografia"><svg class="i"><use href="#i-book"/></svg><span>Bibliografia</span></button>
       <button class="mb" id="bPriv" type="button" title="Twoje dane"><svg class="i"><use href="#i-lock"/></svg><span>Twoje dane</span></button>
     </div>
+    <div class="lgs" role="group" aria-label="Język / Language"><button class="mb" type="button" data-lg="pl" lang="pl" aria-pressed="true" title="Polski">PL</button><button class="mb" type="button" data-lg="en" lang="en" aria-pressed="false" title="English">EN</button></div>
     <div class="crumb" id="crumb"></div>
     <div class="prog" title="Ukończone zadania"><i><b id="pbar"></b></i><span id="ptxt">0/0</span></div>
     <div class="play" role="group" aria-label="Uruchamianie i sprawdzanie">
@@ -373,6 +375,8 @@ dialog ul{padding-left:18px;margin:8px 0}
 
 <script src="tasks.js"></script>
 <script src="bibliografia.js"></script>
+<script src="en-zadania.js"></script>
+<script src="en.js"></script>
 <script src="arkusz.js"></script>
 <script src="sqlrun.js"></script>
 <script src="pyrun.js"></script>

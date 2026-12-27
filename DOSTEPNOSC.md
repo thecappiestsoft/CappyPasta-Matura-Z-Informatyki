@@ -17,11 +17,11 @@ Błędy WCAG w axe przed i po poprawkach: 234 → 0. Liczone łącznie na wszyst
 - [x] Arkusz mówi adres i zawartość komórki przy ruchu strzałkami (4.1.2, 4.1.3)
 - [x] Brak skrótów jednoklawiszowych (2.1.4)
 - [x] Nie ma limitu czasu (2.2.1)
+- [x] Pełna wersja angielska: zadania, wskazówki, ustawienia i komunikaty. Język strony zmienia się razem z nią (3.1.1)
 
 ## Do zrobienia
 
 - [ ] Test z NVDA i ręczny test klawiaturą.
-- [ ] Angielska wersja interfejsu: teraz kurs jest tylko po polsku.
 
 ## Znane ograniczenia
 

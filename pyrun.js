@@ -47,7 +47,7 @@ onmessage = async (e) => {
       else if (m.t === 'fail') { st = 'error'; onState(st, m.err); waitQ.splice(0).forEach(f => f()); }
       else if (m.t === 'done' && pend && pend.id === m.id) { const p = pend; pend = null; clearTimeout(p.tm); p.res(clean(m)); }
     };
-    w.onerror = (e) => { st = 'error'; onState(st, e.message || 'Nie udało się uruchomić Pythona.'); waitQ.splice(0).forEach(f => f()); };
+    w.onerror = (e) => { st = 'error'; onState(st, e.message || _t('Nie udało się uruchomić Pythona.')); waitQ.splice(0).forEach(f => f()); };
   }
   function clean(m) {
     let line = 0, msg = m.err || '';
@@ -71,18 +71,18 @@ onmessage = async (e) => {
     async run(code, files, opt) {
       opt = opt || {};
       await ensure();
-      if (st !== 'ready') return { ok: false, out: '', err: 'Nie udało się wczytać Pythona (Pyodide). Sprawdź połączenie z internetem i spróbuj ponownie.', line: 0, files: {} };
-      if (pend) return { ok: false, out: '', err: 'Poprzedni program jeszcze działa.', line: 0, files: {} };
+      if (st !== 'ready') return { ok: false, out: '', err: _t('Nie udało się wczytać Pythona (Pyodide). Sprawdź połączenie z internetem i spróbuj ponownie.'), line: 0, files: {} };
+      if (pend) return { ok: false, out: '', err: _t('Poprzedni program jeszcze działa.'), line: 0, files: {} };
       const id = ++seq;
       return new Promise(res => {
         const tm = setTimeout(() => {
           pend = null; w.terminate(); w = null; st = 'idle'; onState(st);
-          res({ ok: false, out: '', err: 'Przekroczono limit czasu (' + Math.round((opt.timeout || 15000) / 1000) + ' s). Może program ma nieskończoną pętlę? Python uruchomi się ponownie.', line: 0, files: {} });
+          res({ ok: false, out: '', err: _t('Przekroczono limit czasu (') + Math.round((opt.timeout || 15000) / 1000) + _t(' s). Może program ma nieskończoną pętlę? Python uruchomi się ponownie.'), line: 0, files: {} });
         }, opt.timeout || 15000);
         pend = { id, res, tm };
         w.postMessage({ id, code, files: files || {}, stdin: opt.stdin || '' });
       });
     },
-    stop() { if (w) { w.terminate(); w = null; } if (pend) { clearTimeout(pend.tm); pend.res({ ok: false, out: '', err: 'Zatrzymano program.', line: 0, files: {} }); pend = null; } st = 'idle'; onState(st); }
+    stop() { if (w) { w.terminate(); w = null; } if (pend) { clearTimeout(pend.tm); pend.res({ ok: false, out: '', err: _t('Zatrzymano program.'), line: 0, files: {} }); pend = null; } st = 'idle'; onState(st); }
   };
 })(window);
