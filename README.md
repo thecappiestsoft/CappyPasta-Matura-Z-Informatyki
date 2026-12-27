@@ -116,7 +116,7 @@ W aplikacji ta sama lista jest w zakładce **Bibliografia** (przycisk w górnym 
 13. Pyodide contributors. *Pyodide 0.26.4 – Python (CPython) w przeglądarce*. Licencja MPL 2.0 [online]. <https://pyodide.org>
 14. CappySoft.pl. *CappySharp – interpreter C#, Javy i C++ z kursu CappyPasta - Algorytmy*. Licencja MIT, 2026 [online]. <https://github.com/thecappiestsoft/CappyPasta-Algorytmy>
 15. sql.js contributors. *sql.js 1.10.3 – SQLite w przeglądarce*. Licencja MIT [online]. <https://sql.js.org>
-16. JetBrains; Google. *Czcionki JetBrains Mono i Noto Sans*. Licencja SIL Open Font License, Google Fonts [online]. <https://fonts.google.com>
+16. JetBrains; Google. *Czcionki JetBrains Mono i Noto Sans*. Licencja SIL Open Font License, pliki w folderze fonts [online]. <https://fonts.google.com>
 
 ### Treści przygotowane z użyciem AI
 
