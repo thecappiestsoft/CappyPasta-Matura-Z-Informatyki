@@ -59,7 +59,7 @@ window.KAPI_BIB = {
         { a: 'Pyodide contributors', t: 'Pyodide 0.26.4 – Python (CPython) w przeglądarce', d: 'licencja MPL 2.0 [online]', url: 'https://pyodide.org', used: [] },
         { a: 'CappySoft.pl', t: 'CappySharp – interpreter C#, Javy i C++ z kursu CappyPasta - Algorytmy', d: 'licencja MIT, 2026 [online]', url: 'https://github.com/thecappiestsoft/CappyPasta-Algorytmy', used: [] },
         { a: 'sql.js contributors', t: 'sql.js 1.10.3 – SQLite w przeglądarce', d: 'licencja MIT [online]', url: 'https://sql.js.org', used: [] },
-        { a: 'JetBrains; Google', t: 'Czcionki JetBrains Mono i Noto Sans', d: 'licencja SIL Open Font License, Google Fonts [online]', url: 'https://fonts.google.com', used: [] },
+        { a: 'JetBrains; Google', t: 'Czcionki JetBrains Mono i Noto Sans', d: 'licencja SIL Open Font License, pliki w folderze fonts [online]', url: 'https://fonts.google.com', used: [] },
       ],
     },
   ],

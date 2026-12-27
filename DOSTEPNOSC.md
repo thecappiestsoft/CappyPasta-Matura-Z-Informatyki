@@ -18,6 +18,7 @@ Błędy WCAG w axe przed i po poprawkach: 234 → 0. Liczone łącznie na wszyst
 - [x] Brak skrótów jednoklawiszowych (2.1.4)
 - [x] Nie ma limitu czasu (2.2.1)
 - [x] Pełna wersja angielska: zadania, wskazówki, ustawienia i komunikaty. Język strony zmienia się razem z nią (3.1.1)
+- [x] Kroje pisma są w repozytorium (`fonts/`, licencja OFL), strona nie łączy się z Google Fonts
 
 ## Do zrobienia
 
