@@ -20,6 +20,8 @@ Bez logowania i bez serwera — postęp zapisuje się tylko w przeglądarce uczn
 Zadania wymyślone przez AI mają pod treścią: „© 2026 CappySoft.pl — zadanie wygenerowano z użyciem AI”.
 Zadania z arkuszy CKE mają podane źródło (arkusz, rok, numer zadania) i link.
 
+Kurs działa po polsku i po angielsku (przyciski PL i EN w górnym pasku albo adres z `?lang=en`). Angielskie treści są w `en-zadania.js`, a napisy interfejsu w `en.js`. Dane, nazwy plików i odpowiedzi są wspólne.
+
 ## Języki i narzędzia
 
 | Narzędzie | Silnik | Uwagi |

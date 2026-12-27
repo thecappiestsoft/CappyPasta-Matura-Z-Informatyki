@@ -123,7 +123,7 @@
     let cells = Object.assign({}, opt.cells || {});
     const nC = Math.max(...base.map(r => r.length), 1) + 6, nR = base.length + 4;
     let sel = { r: 1, c: Math.max(...base.map(r => r.length), 1) }, cache = {}, stack = new Set(), astC = {};
-    el.innerHTML = '<div class="fbar"><span class="adr" id="kAdr"></span><span class="fxl">fx</span><input id="kFx" autocomplete="off" spellcheck="false" aria-label="Zawartość komórki lub formuła"><button type="button" class="btn" id="kFill" title="Kopiuje formułę z zaznaczonej komórki do ostatniego wiersza danych (adresy względne się przesuwają)">Wypełnij w dół</button><button type="button" class="btn" id="kClr">Wyczyść kolumnę</button></div><div class="gw" tabindex="0" role="grid" aria-label="Arkusz: strzałki — wybór komórki, Enter — edycja"><table class="grid"><thead></thead><tbody></tbody></table></div><p class="ahelp">Kliknij komórkę i wpisz formułę, np. <code>=C2*D2</code>, potem Enter. Argumenty oddzielaj średnikiem: <code>=JEŻELI(C2&gt;5;1;0)</code>. Gotowe funkcje: SUMA, ŚREDNIA, MIN, MAX, ILE.LICZB, LICZ.JEŻELI, SUMA.JEŻELI, ŚREDNIA.JEŻELI, JEŻELI, ORAZ, LUB, DŁ, LEWY, PRAWY, FRAGMENT.TEKSTU, ZAOKR, MOD, ROK, MIESIĄC, DZIEŃ, DZIEŃ.TYG, WYSZUKAJ.PIONOWO. Zakres piszemy jako <code>C2:C81</code>, adres bezwzględny jako <code>$G$1</code>.</p>';
+    el.innerHTML = _t('<div class="fbar"><span class="adr" id="kAdr"></span><span class="fxl">fx</span><input id="kFx" autocomplete="off" spellcheck="false" aria-label="Zawartość komórki lub formuła"><button type="button" class="btn" id="kFill" title="Kopiuje formułę z zaznaczonej komórki do ostatniego wiersza danych (adresy względne się przesuwają)">Wypełnij w dół</button><button type="button" class="btn" id="kClr">Wyczyść kolumnę</button></div><div class="gw" tabindex="0" role="grid" aria-label="Arkusz: strzałki — wybór komórki, Enter — edycja"><table class="grid"><thead></thead><tbody></tbody></table></div><p class="ahelp">Kliknij komórkę i wpisz formułę, np. <code>=C2*D2</code>, potem Enter. Argumenty oddzielaj średnikiem: <code>=JEŻELI(C2&gt;5;1;0)</code>. Gotowe funkcje: SUMA, ŚREDNIA, MIN, MAX, ILE.LICZB, LICZ.JEŻELI, SUMA.JEŻELI, ŚREDNIA.JEŻELI, JEŻELI, ORAZ, LUB, DŁ, LEWY, PRAWY, FRAGMENT.TEKSTU, ZAOKR, MOD, ROK, MIESIĄC, DZIEŃ, DZIEŃ.TYG, WYSZUKAJ.PIONOWO. Zakres piszemy jako <code>C2:C81</code>, adres bezwzględny jako <code>$G$1</code>.</p>');
     const fx = el.querySelector('#kFx'), ad = el.querySelector('#kAdr'), gw = el.querySelector('.gw'), thead = el.querySelector('thead'), tbody = el.querySelector('tbody');
     thead.innerHTML = '<tr><th></th>' + Array.from({ length: nC }, (_, c) => '<th scope="col">' + colName(c) + '</th>').join('') + '</tr>';
     tbody.innerHTML = Array.from({ length: nR }, (_, r) => '<tr><th scope="row">' + (r + 1) + '</th>' + Array.from({ length: nC }, (_, c) => '<td data-r="' + r + '" data-c="' + c + '"></td>').join('') + '</tr>').join('');
@@ -216,10 +216,10 @@
     });
     fx.addEventListener('blur', () => { const cur = toStr(raw(sel.r, sel.c)); if (fx.value.trim() !== cur) { commit(fx.value.trim()); render(); } });
     el.querySelector('#kFill').addEventListener('click', () => {
-      const s = raw(sel.r, sel.c); if (typeof s !== 'string' || s[0] !== '=') { opt.say && opt.say('Zaznacz komórkę z formułą (zaczyna się od =), którą chcesz skopiować w dół.'); return; }
+      const s = raw(sel.r, sel.c); if (typeof s !== 'string' || s[0] !== '=') { opt.say && opt.say(_t('Zaznacz komórkę z formułą (zaczyna się od =), którą chcesz skopiować w dół.')); return; }
       const last = base.length - 1; let n = 0;
       for (let r = sel.r + 1; r <= last; r++) { cells[addr(r, sel.c)] = shift(s, r - sel.r); n++; }
-      opt.onChange && opt.onChange(cells); render(); opt.say && opt.say('Skopiowano formułę do ' + n + ' komórek (do wiersza ' + (last + 1) + ').');
+      opt.onChange && opt.onChange(cells); render(); opt.say && opt.say(_t('Skopiowano formułę do ') + n + _t(' komórek (do wiersza ') + (last + 1) + ').');
     });
     el.querySelector('#kClr').addEventListener('click', () => {
       const c = sel.c; for (let r = 0; r < nR; r++) delete cells[addr(r, c)];

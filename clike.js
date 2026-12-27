@@ -9,6 +9,7 @@
   const ENGINE = ['cs/lexer.js', 'cs/parser.js', 'cs/runtime.js', 'cs/builtins.js', 'cs/check.js', 'cs/mstest.js',
     'java/jtrans.js', 'java/jruntime.js', 'java/junit.js',
     'cpp/ctrans.js', 'cpp/cemit.js', 'cpp/cproject.js', 'cpp/cruntime.js', 'cpp/cstd.js', 'cpp/cpptest.js'];
+  const _t = typeof window !== 'undefined' && window._t || (s => s);   // w Workerze tekst jest po polsku, tłumaczy go app.js
   const MARK = '@@KAPIPLIK@@';            // początek bufora ostringstream / linii Javy, który ma trafić do pliku
   const MAIN = { cpp: 'main.cpp', java: 'Main.java', cs: 'Program.cs' };
 
@@ -149,8 +150,8 @@
     if (lang === 'cs' && CUR.it) for (const k of Object.keys(CUR.it.files)) if (!(k in files) || CUR.it.files[k] !== files[k]) outFiles[k] = CUR.it.files[k];
     CUR = null;
     const res = { ok: !r.err, out: r.out || '', err: r.err || '', line: r.line || null, files: outFiles, ms: Date.now() - t0, phase: r.phase || '' };
-    if (res.err && /maximum number of steps|steps|zbyt wiele kroków/i.test(res.err)) res.err += '\nProgram wykonał zbyt wiele kroków – sprawdź, czy pętla się kończy.';
-    if (missing.size) res.warn = 'Nie ma plików: ' + [...missing].join(', ') + ' (dostępne: ' + Object.keys(files).join(', ') + ').';
+    if (res.err && /maximum number of steps|steps|zbyt wiele kroków/i.test(res.err)) res.err += _t('\nProgram wykonał zbyt wiele kroków – sprawdź, czy pętla się kończy.');
+    if (missing.size) res.warn = _t('Nie ma plików: ') + [...missing].join(', ') + _t(' (dostępne: ') + Object.keys(files).join(', ') + ').';
     return res;
   }
 
@@ -174,7 +175,7 @@
   const setState = s => { state = s; listeners.forEach(f => { try { f(s); } catch (e) { } }); };
   function loadInline() {
     if (G.CS && G.CS.cppscript) return Promise.resolve();
-    return ENGINE.reduce((p, f) => p.then(() => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = BASE + f; sc.onload = res; sc.onerror = () => rej(new Error('Nie udało się wczytać ' + f)); document.head.appendChild(sc); })), Promise.resolve());
+    return ENGINE.reduce((p, f) => p.then(() => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = BASE + f; sc.onload = res; sc.onerror = () => rej(new Error(_t('Nie udało się wczytać ') + f)); document.head.appendChild(sc); })), Promise.resolve());
   }
   function boot() {
     if (ready) return ready;
@@ -196,7 +197,7 @@
   }
   function stop() {
     if (worker) { try { worker.terminate(); } catch (e) { } worker = null; ready = null; }
-    for (const id in waiting) { clearTimeout(waiting[id].timer); waiting[id].res({ ok: false, out: '', err: 'Program zatrzymany.', files: {} }); delete waiting[id]; }
+    for (const id in waiting) { clearTimeout(waiting[id].timer); waiting[id].res({ ok: false, out: '', err: _t('Program zatrzymany.'), files: {} }); delete waiting[id]; }
     setState('idle');
   }
   async function run(lang, code, files, opts) {
@@ -211,7 +212,7 @@
     const timeout = opts.timeout || 20000;
     return new Promise(res => {
       const id = ++seq;
-      waiting[id] = { res, timer: setTimeout(() => { delete waiting[id]; stop(); res({ ok: false, out: '', err: 'Przekroczono limit czasu (' + Math.round(timeout / 1000) + ' s). Sprawdź, czy pętla się kończy, albo czy algorytm nie jest zbyt wolny.', files: {} }); }, timeout) };
+      waiting[id] = { res, timer: setTimeout(() => { delete waiting[id]; stop(); res({ ok: false, out: '', err: _t('Przekroczono limit czasu (') + Math.round(timeout / 1000) + _t(' s). Sprawdź, czy pętla się kończy, albo czy algorytm nie jest zbyt wolny.'), files: {} }); }, timeout) };
       worker.postMessage({ t: 'run', id, lang, code, files: files || {}, stdin: opts.stdin || '' });
     }).then(r => { if (state === 'busy') setState('ready'); return r; });
   }
