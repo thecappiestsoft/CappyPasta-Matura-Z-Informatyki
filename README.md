@@ -123,3 +123,9 @@ W aplikacji ta sama lista jest w zakładce **Bibliografia** (przycisk w górnym 
 Zadania z działów „Zakres podstawowy” i „Zakres rozszerzony” oraz przykładowe dane do zadań z arkuszy CKE wygenerowano z użyciem AI pod nadzorem autora (© 2026 CappySoft.pl). Każde takie zadanie ma pod treścią informację „zadanie wygenerowano z użyciem AI”.
 
 Adresy stron według stanu: grudzień 2026.
+
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/CappyPasta-Matura-Z-Informatyki/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
